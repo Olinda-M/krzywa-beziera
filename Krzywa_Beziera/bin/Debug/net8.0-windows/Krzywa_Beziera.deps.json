@@ -1,0 +1,23 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v8.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v8.0": {
+      "Krzywa_Beziera/1.0.0": {
+        "runtime": {
+          "Krzywa_Beziera.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "Krzywa_Beziera/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

@@ -1,0 +1,57 @@
+﻿<Window x:Class="Krzywa_Beziera.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Krzywa Béziera" Height="600" Width="1000">
+
+    <Grid>
+
+        <!-- Dwie kolumny: lewa panel, prawa canvas -->
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="250"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- ========================================= -->
+        <!-- LEWA KOLUMNA - PANEL KONTROLNY            -->
+        <!-- ========================================= -->
+        <StackPanel Grid.Column="0" Margin="10">
+
+            <TextBlock Text="Bezier Curve Controls" 
+                       FontWeight="Bold" FontSize="16" Margin="0,0,0,10"/>
+
+            <Button x:Name="drawButton" Content="Draw" Height="30" Margin="0,0,0,5"
+                    Click="drawButton_Click"/>
+
+            <Button x:Name="clearButton" Content="Clear" Height="30" Margin="0,0,0,5"
+                    Click="clearButton_Click"/>
+
+            <Button x:Name="undoButton" Content="Undo" Height="30" Margin="0,0,0,10"
+                    Click="undoButton_Click"/>
+
+            <TextBlock Text="Degree:"/>
+            <TextBox x:Name="degreeBox" Text="3" Height="22" Margin="0,0,0,10"
+         IsReadOnly="True" TextChanged="degreeBox_TextChanged"/>
+
+            <TextBlock Text="Points (x,y; x,y; ...):"/>
+            <TextBox x:Name="pointsInput" Height="60" AcceptsReturn="True" 
+                     TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
+                     Text="100,250; 150,100; 350,100; 400,250"/>
+
+            <Label x:Name="labelNextToMouse" Margin="0,20,0,0"
+                   Content="Click canvas to add points"
+                   HorizontalContentAlignment="Center"/>
+        </StackPanel>
+
+        <!-- ========================================= -->
+        <!-- PRAWA KOLUMNA - CANVAS                    -->
+        <!-- ========================================= -->
+        <Canvas x:Name="canvas"
+                Grid.Column="1"
+                Background="AntiqueWhite"
+                Margin="10"
+                MouseDown="canvas_MouseDown"
+                MouseMove="canvas_MouseMove"
+                MouseUp="canvas_MouseUp"
+                PreviewMouseRightButtonDown="canvas_PreviewMouseRightButtonDown"/>
+    </Grid>
+</Window>
